@@ -229,6 +229,34 @@
     },
     {
       "page": "home",
+      "key": "home.values.back.1",
+      "label": "Valeurs · Dos de la carte 1",
+      "multiline": true,
+      "content": "TODO : texte au dos de la carte (explication ou slogan)"
+    },
+    {
+      "page": "home",
+      "key": "home.values.back.2",
+      "label": "Valeurs · Dos de la carte 2",
+      "multiline": true,
+      "content": "TODO : texte au dos de la carte (explication ou slogan)"
+    },
+    {
+      "page": "home",
+      "key": "home.values.back.3",
+      "label": "Valeurs · Dos de la carte 3",
+      "multiline": true,
+      "content": "TODO : texte au dos de la carte (explication ou slogan)"
+    },
+    {
+      "page": "home",
+      "key": "home.values.back.4",
+      "label": "Valeurs · Dos de la carte 4",
+      "multiline": true,
+      "content": "TODO : texte au dos de la carte (explication ou slogan)"
+    },
+    {
+      "page": "home",
       "key": "home.contact.title",
       "label": "Contact · Titre",
       "multiline": true,

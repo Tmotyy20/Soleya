@@ -11,6 +11,8 @@
   --color-nebula: #bfdddc;
   --color-seashell: #f1f1f1;
   --color-cream: #fcfdf6;
+  /* Astérisque des champs obligatoires (contraste AA sur crème) */
+  --color-required: #c62828;
 
   /* Titres : Montserrat Bold en majuscules · Textes : Poppins Regular */
   --font-title: "Montserrat", ui-sans-serif, sans-serif;

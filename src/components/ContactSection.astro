@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import logo from "@/assets/brand/logo-marron.png";
 import type { SiteSettings } from "@/lib/database.types";
+import Req from "@/components/RequiredMark.astro";
 
 interface Props {
   title: string;
@@ -58,50 +59,29 @@ const label = "block uppercase text-sm mb-1.5";
           class="hidden mb-6 rounded-2xl px-5 py-4"
         ></div>
 
+        <p class="mb-4 text-xs text-brown-light">
+          <span class="text-required" aria-hidden="true">
+            *
+          </span>{" "}
+          Champs obligatoires
+        </p>
         <div class="grid gap-x-5 gap-y-4 sm:grid-cols-2">
           <div>
-            <label for="last_name" class={label}>
-              Nom :
+            <label for="name" class={label}>
+              Nom / entreprise <Req />
             </label>
             <input
-              id="last_name"
-              name="last_name"
+              id="name"
+              name="name"
               required
-              maxlength="120"
-              autocomplete="family-name"
-              class={field}
-            />
-          </div>
-          <div>
-            <label for="first_name" class={label}>
-              Prénom :
-            </label>
-            <input
-              id="first_name"
-              name="first_name"
-              required
-              maxlength="120"
-              autocomplete="given-name"
-              class={field}
-            />
-          </div>
-          <div>
-            <label for="email" class={label}>
-              Mail :
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              maxlength="254"
-              autocomplete="email"
+              maxlength="160"
+              autocomplete="organization"
               class={field}
             />
           </div>
           <div>
             <label for="phone" class={label}>
-              Téléphone :
+              Téléphone
             </label>
             <input
               id="phone"
@@ -113,8 +93,22 @@ const label = "block uppercase text-sm mb-1.5";
             />
           </div>
           <div class="sm:col-span-2">
+            <label for="email" class={label}>
+              Mail <Req />
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              maxlength="254"
+              autocomplete="email"
+              class={field}
+            />
+          </div>
+          <div class="sm:col-span-2">
             <label for="message" class={label}>
-              Message :
+              Message <Req />
             </label>
             <textarea
               id="message"

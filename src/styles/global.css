@@ -3,6 +3,16 @@
 @import "@fontsource/poppins/400.css";
 @import "@fontsource/poppins/500.css";
 
+/* Titres : Jumper Black. Fichier hors repo (licence), voir .gitignore et CLAUDE.md ;
+   s'il est absent, les titres retombent sur Montserrat Bold. */
+@font-face {
+  font-family: "Jumper";
+  src: url("/fonts/jumper-black.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Charte Soleya : seuls ces tokens doivent être utilisés dans les composants. */
 @theme {
   --color-brown: #462e23;
@@ -14,8 +24,8 @@
   /* Astérisque des champs obligatoires (contraste AA sur crème) */
   --color-required: #c62828;
 
-  /* Titres : Montserrat Bold en majuscules · Textes : Poppins Regular */
-  --font-title: "Montserrat", ui-sans-serif, sans-serif;
+  /* Titres : Jumper Black en majuscules (repli Montserrat Bold) · Textes : Poppins Regular */
+  --font-title: "Jumper", "Montserrat", ui-sans-serif, sans-serif;
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.75rem;

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HomeHero from "@/components/home/HomeHero.astro";
-import HomeServices from "@/components/home/HomeServices.astro";
+import ServicesCarousel from "@/components/home/ServicesCarousel.astro";
 import HomeAbout from "@/components/home/HomeAbout.astro";
 import HomeProjects from "@/components/home/HomeProjects.astro";
 import ValuesSection from "@/components/ValuesSection.astro";
@@ -23,11 +23,10 @@ const s = (key: string) => t[key] ?? "";
     ctaPrimary={s("home.hero.cta_primary")}
     ctaSecondary={s("home.hero.cta_secondary")}
   />
-  <HomeServices
+  <ServicesCarousel
     title={s("home.services.title")}
     subtitle={s("home.services.subtitle")}
-    items={[1, 2, 3, 4, 5, 6].map((n) => s(`home.services.${n}`))}
-    cta={s("home.services.cta")}
+    sections={t}
   />
   <HomeAbout
     title={s("home.about.title")}

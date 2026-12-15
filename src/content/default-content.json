@@ -78,6 +78,84 @@
     },
     {
       "page": "home",
+      "key": "home.services.desc.1",
+      "label": "Services · Carte 1 · phrase",
+      "content": "Le moteur de votre croissance en ligne"
+    },
+    {
+      "page": "home",
+      "key": "home.services.cat.1",
+      "label": "Services · Carte 1 · catégorie",
+      "content": "Réseaux sociaux"
+    },
+    {
+      "page": "home",
+      "key": "home.services.desc.2",
+      "label": "Services · Carte 2 · phrase",
+      "content": "Un atout tangible pour diffuser votre image de marque"
+    },
+    {
+      "page": "home",
+      "key": "home.services.cat.2",
+      "label": "Services · Carte 2 · catégorie",
+      "content": "Textile"
+    },
+    {
+      "page": "home",
+      "key": "home.services.desc.3",
+      "label": "Services · Carte 3 · phrase",
+      "content": "Une présence concrète que le web ne peut pas remplacer à lui seul"
+    },
+    {
+      "page": "home",
+      "key": "home.services.cat.3",
+      "label": "Services · Carte 3 · catégorie",
+      "content": "Print"
+    },
+    {
+      "page": "home",
+      "key": "home.services.desc.4",
+      "label": "Services · Carte 4 · phrase",
+      "content": "Des contenus spontanés qui misent sur la preuve sociale et la sincérité"
+    },
+    {
+      "page": "home",
+      "key": "home.services.cat.4",
+      "label": "Services · Carte 4 · catégorie",
+      "content": "Contenu UGC"
+    },
+    {
+      "page": "home",
+      "key": "home.services.desc.5",
+      "label": "Services · Carte 5 · phrase",
+      "content": "Marquer les esprits et inspirer confiance"
+    },
+    {
+      "page": "home",
+      "key": "home.services.cat.5",
+      "label": "Services · Carte 5 · catégorie",
+      "content": "Identité visuelle"
+    },
+    {
+      "page": "home",
+      "key": "home.services.desc.6",
+      "label": "Services · Carte 6 · phrase",
+      "content": "TODO : description à fournir"
+    },
+    {
+      "page": "home",
+      "key": "home.services.cat.6",
+      "label": "Services · Carte 6 · catégorie",
+      "content": "Marketing"
+    },
+    {
+      "page": "home",
+      "key": "home.services.discover",
+      "label": "Services · Bouton du carrousel",
+      "content": "Découvrir"
+    },
+    {
+      "page": "home",
       "key": "home.about.title",
       "label": "À propos · Titre",
       "content": "À propos de moi"

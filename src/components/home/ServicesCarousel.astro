@@ -1,0 +1,261 @@
+---
+// Section « Ce que je propose » : carrousel 3D de dossiers (three.js), un par service.
+// Sans WebGL ou sans JavaScript, une liste de liens s'affiche à la place (utile aussi pour le SEO).
+// Visuels : design/carousel/ → python3 scripts/carousel/prepare.py
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import carousel from "@/content/carousel.json";
+
+interface Props {
+  title: string;
+  subtitle: string;
+  sections: Record<string, string>;
+}
+const { title, subtitle, sections } = Astro.props;
+const s = (k: string) => sections[k] ?? "";
+
+const assets = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/carousel/*.webp",
+  { eager: true },
+);
+const asset = (name: string) =>
+  assets[`/src/assets/carousel/${name}.webp`]!.default;
+
+// Les URLs passées à la 3D passent par getImage : un original seulement importé n'est pas publié
+// quand le même fichier est aussi affiché via <Image>.
+const url = async (name: string, width: number) =>
+  (await getImage({ src: asset(name), width, format: "webp" })).src;
+
+const items = await Promise.all(
+  carousel.items.map(async (it) => ({
+    label: s(`home.services.${it.service}`).replace(/\s*\n\s*/g, " "),
+    desc: s(`home.services.desc.${it.service}`),
+    cat: s(`home.services.cat.${it.service}`),
+    href: it.slug ? `/services/${it.slug}` : null,
+    folderImg: asset(`${it.key}-dossier`),
+    folder: await url(`${it.key}-dossier`, 1024),
+    previews: await Promise.all(
+      Array.from({ length: it.previews }, (_, n) =>
+        url(`${it.key}-apercu-${n + 1}`, 600),
+      ),
+    ),
+    pts: it.pts,
+    side: it.side,
+    aspect: it.aspect,
+  })),
+);
+const first = items[0]!;
+const data = JSON.stringify({
+  frontTop: carousel.frontTop,
+  soon: "Bientôt disponible",
+  items: items.map(({ folderImg: _, ...rest }) => rest),
+});
+---
+
+<section
+  id="services"
+  class="services bg-nebula"
+  data-carousel={data}
+  data-mode="list"
+  aria-labelledby="services-title"
+  aria-roledescription="carrousel"
+>
+  <div class="mx-auto max-w-[66rem] px-5 pt-14 md:pt-16 text-center">
+    <h2 id="services-title" class="title text-4xl md:text-5xl">
+      {title}
+    </h2>
+    <p class="mt-3 text-lg text-brown-light">{subtitle}</p>
+  </div>
+
+  <!-- Liste de repli : affichée tant que la 3D n'a pas pris le relais -->
+  <ul class="fallback" data-fallback>
+    {items.map((it) => (
+      <li>
+        <a href={it.href ?? "#contact"} class="block text-center group">
+          <Image
+            src={it.folderImg}
+            alt=""
+            width={320}
+            class="w-full h-auto transition-transform group-hover:-translate-y-1"
+          />
+          <span class="mt-3 block uppercase">{it.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="stage" data-stage tabindex="-1"></div>
+
+  <div class="ctl" data-ctl>
+    <div aria-live="polite">
+      <p class="title text-2xl md:text-4xl" data-label>
+        {first.label}
+      </p>
+      <p class="desc" data-desc>
+        {first.desc}
+      </p>
+      <p class="cat" data-cat>
+        {first.cat}
+      </p>
+    </div>
+    <div class="flex items-center gap-3.5 flex-wrap justify-center">
+      <button
+        type="button"
+        class="nav"
+        data-prev
+        aria-label="Service précédent"
+      >
+        ←
+      </button>
+      <a
+        class="btn bg-brown text-cream hover:bg-brown-light aria-disabled:opacity-60 aria-disabled:pointer-events-none"
+        data-go
+        data-text={s("home.services.discover")}
+        href={first.href ?? undefined}
+      >
+        {s("home.services.discover")}
+      </a>
+      <button type="button" class="nav" data-next aria-label="Service suivant">
+        →
+      </button>
+    </div>
+    <div
+      class="flex gap-2"
+      role="tablist"
+      aria-label="Choisir un service"
+      data-dots
+    ></div>
+  </div>
+</section>
+
+<style>
+  .services {
+    overflow: clip;
+  }
+  .fallback {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 2rem 1.25rem 4rem;
+    max-width: 85rem;
+    margin: 0 auto;
+  }
+  .fallback li {
+    flex: 0 0 min(62vw, 14rem);
+    scroll-snap-align: center;
+  }
+  .stage,
+  .ctl {
+    display: none;
+  }
+  [data-mode="3d"] .fallback {
+    display: none;
+  }
+  [data-mode="3d"] .stage {
+    display: block;
+    position: relative;
+    height: clamp(420px, 68vh, 680px);
+    touch-action: pan-y;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+    user-select: none;
+    background: radial-gradient(
+      ellipse 34% 46% at 50% 52%,
+      color-mix(in srgb, var(--color-cream) 55%, transparent),
+      transparent 72%
+    );
+  }
+  [data-mode="3d"] .stage:global(.is-dragging) {
+    cursor: grabbing;
+  }
+  .stage :global(canvas) {
+    /* hauteur fixée par le script : déborde sous la scène jusqu'au bas de la section */
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    pointer-events: none;
+  }
+  [data-mode="3d"] .ctl {
+    position: relative; /* au-dessus du canvas qui passe dessous */
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    text-align: center;
+    padding: 0.25rem 1.25rem 4rem;
+  }
+  .desc {
+    margin: 0.5rem auto 0;
+    max-width: 36ch;
+    font-size: 1.0625rem;
+    min-height: 3.1em;
+  }
+  .cat {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-brown-light);
+  }
+  .nav {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-brown);
+    background: var(--color-cream);
+    color: var(--color-brown);
+    font-size: 1.25rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .nav:hover {
+    background: var(--color-butter);
+  }
+  [data-dots] :global(button) {
+    width: 0.75rem;
+    height: 0.75rem;
+    padding: 0;
+    border-radius: 9999px;
+    border: 2px solid var(--color-brown);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+  [data-dots] :global(button)::after {
+    content: "";
+    position: absolute;
+    inset: -1rem;
+  }
+  [data-dots] :global(button[aria-selected="true"]) {
+    background: var(--color-brown);
+  }
+  @media (max-width: 600px) {
+    [data-mode="3d"] .stage {
+      height: clamp(340px, 52vh, 480px);
+    }
+  }
+</style>
+
+<script>
+  import type { CarouselData } from "@/scripts/services-carousel";
+
+  const root = document.querySelector<HTMLElement>("[data-carousel]");
+  if (root) {
+    // three.js n'est téléchargé que lorsque la section approche de l'écran
+    const io = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        io.disconnect();
+        const data = JSON.parse(root.dataset.carousel!) as CarouselData;
+        const { mountCarousel } = await import("@/scripts/services-carousel");
+        root.dataset.mode = "3d"; // la scène a besoin de sa taille réelle pour démarrer
+        if (!mountCarousel(root, data)) root.dataset.mode = "list";
+      },
+      { rootMargin: "400px 0px" },
+    );
+    io.observe(root);
+  }
+</script>

@@ -1,0 +1,18 @@
+{
+  "_comment": "Carrousel 3D « Ce que je propose ». Ordre = ordre dans la roue (deux dossiers classiques, jaunes ou bleus ne doivent jamais être voisins, y compris le dernier avec le premier). Regénérer avec : python3 scripts/carousel/prepare.py",
+  "front_top": 0.825,
+  "items": [
+    { "service": 1, "slug": "community-management", "folder": "raye-bleu.png", "tags": ["bleu", "motif"],
+      "previews": ["src/assets/home/projet-instagram.png", "src/assets/services/cm-hero.jpg", "src/assets/home/charte-soleya.jpg"] },
+    { "service": 5, "slug": "logo-charte-graphique", "folder": "marron.png", "tags": ["classique"],
+      "previews": ["src/assets/gallery/identite/moveen-charte.jpg", "src/assets/gallery/identite/horizon-visuel.png", "src/assets/gallery/identite/soleya-charte.jpg"] },
+    { "service": 3, "slug": "flyers-affiches", "folder": "pois-creme.png", "tags": ["jaune", "motif"],
+      "previews": ["src/assets/gallery/print/armissan.jpg", "src/assets/gallery/print/en-famille.jpg", "src/assets/gallery/print/maison-sampietro.jpg"] },
+    { "service": 6, "slug": null, "folder": "jaune.png", "tint": "nebula", "tags": ["bleu", "classique"],
+      "previews": ["src/assets/home/service-strategie.jpg", "src/assets/gallery/print/origin-creative-agency.jpg", "src/assets/gallery/print/tcrigraphie.jpg"] },
+    { "service": 2, "slug": "creation-textile", "folder": "faon.png", "tags": ["motif"],
+      "previews": ["src/assets/services/tshirt-jaune.png", "src/assets/services/textile-hero.jpg", "src/assets/gallery/print/under-the-wave-tropicale.jpg"] },
+    { "service": 4, "slug": "creation-contenu-ugc", "folder": "jaune.png", "tags": ["jaune", "classique"],
+      "previews": ["src/assets/home/service-contenu.jpg", "src/assets/gallery/print/cours-gratuit.jpg", "src/assets/gallery/print/under-the-wave-flyer.jpg"] }
+  ]
+}

@@ -43,7 +43,7 @@ export type CarouselData = {
 
 const W = 1.6; // largeur d'un dossier (unités 3D)
 const WHEEL = 7.5; // rayon de la roue
-const GAP = 0.27; // écart angulaire entre deux dossiers
+const GAP = 0.32; // écart angulaire entre deux dossiers
 
 interface Folder {
   ready: boolean;
@@ -356,7 +356,9 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
       const th = d * GAP;
       const ad = Math.abs(d);
       const f = Math.max(0, 1 - ad); // 1 au centre, 0 dès le voisin
-      it.holder.visible = it.ready && ad < 3.2;
+      // Avec 6 dossiers, celui à ±3 passe d'un bord à l'autre : il s'efface avant (utile sur écran très large).
+      const fade = Math.min(1, Math.max(0, (2.9 - ad) / 0.6));
+      it.holder.visible = it.ready && fade > 0;
       it.holder.position.set(
         Math.sin(th) * WHEEL,
         (Math.cos(th) - 1) * WHEEL,
@@ -370,6 +372,13 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
       const mats = it.mesh.material as [MeshBasicMaterial, MeshLambertMaterial];
       mats[0].color.setScalar(0.58 + 0.42 * f); // côtés assombris
       mats[1].color.copy(it.sideColor).multiplyScalar(0.6 + 0.4 * f);
+      for (const m of mats) {
+        if (m.transparent !== fade < 1) {
+          m.transparent = fade < 1;
+          m.needsUpdate = true;
+        }
+        m.opacity = fade;
+      }
 
       // aperçus : sortent quand le dossier est au centre et que la roue s'est posée
       const out = ad < 0.5 && Math.abs(target - current) < 0.06 ? 1 : 0;

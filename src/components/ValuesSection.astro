@@ -87,15 +87,17 @@ const { title, items, backs = [] } = Astro.props;
   .card[aria-pressed="true"] {
     transform: rotateY(180deg);
   }
+  /* Survol détecté sur la case (fixe) et non sur la carte qui tourne : pendant la rotation,
+     la carte s'amincit et la souris en sortait près des bords, d'où un va-et-vient. */
   @media (hover: hover) {
-    .card:hover {
+    .value:hover .card {
       transform: rotateY(180deg);
     }
   }
   /* mouvement réduit : fondu entre les faces au lieu de la rotation */
   @media (prefers-reduced-motion: reduce) {
     .card,
-    .card:hover,
+    .value:hover .card,
     .card[aria-pressed="true"] {
       transform: none;
       transition: none;
@@ -109,7 +111,7 @@ const { title, items, backs = [] } = Astro.props;
       opacity: 1;
     }
     @media (hover: hover) {
-      .card:hover .back {
+      .value:hover .back {
         opacity: 1;
       }
     }

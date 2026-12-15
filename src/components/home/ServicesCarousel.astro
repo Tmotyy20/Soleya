@@ -33,10 +33,10 @@ const items = await Promise.all(
     cat: s(`home.services.cat.${it.service}`),
     href: it.slug ? `/services/${it.slug}` : null,
     folderImg: asset(`${it.key}-dossier`),
-    folder: await url(`${it.key}-dossier`, 640),
+    folder: await url(`${it.key}-dossier`, 1024),
     previews: await Promise.all(
       Array.from({ length: it.previews }, (_, n) =>
-        url(`${it.key}-apercu-${n + 1}`, 300),
+        url(`${it.key}-apercu-${n + 1}`, 600),
       ),
     ),
     pts: it.pts,

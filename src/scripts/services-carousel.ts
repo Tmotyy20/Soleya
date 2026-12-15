@@ -394,7 +394,7 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
         c.visible = !!c.userData.ready && it.p > 0.01;
         c.position.set(
           o * 0.27 * e,
-          it.yFront - 0.47 + e * (0.3 + (o === 0 ? 0.07 : 0)),
+          it.yFront - 0.47 + e * (0.38 + (o === 0 ? 0.08 : 0)),
           0.064 + (o === 0 ? 0.004 : 0) - Math.abs(o) * 0.001,
         );
         c.rotation.z = -o * 0.13 * e;

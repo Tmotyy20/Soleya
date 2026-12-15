@@ -44,28 +44,28 @@ def folder(it):
         hsv[..., 1] = (hsv[..., 1] * 0.55).astype(np.int16)
         a[..., :3] = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
         im = Image.fromarray(a, "RGBA")
-    w = 640
+    w = 1024  # assez pour un dossier central net sur écran Retina
     h = round(im.height * w / im.width)
     a = np.asarray(im.resize((w, h), Image.LANCZOS))
     mask = (a[..., 3] > 128).astype(np.uint8) * 255
     # contour extérieur (forme découpée en 3D)
     cs, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    c = cv2.approxPolyDP(max(cs, key=cv2.contourArea), 1.2, True)[:, 0, :]
+    c = cv2.approxPolyDP(max(cs, key=cv2.contourArea), 1.9, True)[:, 0, :]
     pts = [[round(x / w, 4), round(1 - y / h, 4)] for x, y in c]
     # couleur de tranche : bande intérieure le long du bord, assombrie
-    band = (mask > 0) & (cv2.erode(mask, np.ones((9, 9), np.uint8)) == 0)
+    band = (mask > 0) & (cv2.erode(mask, np.ones((15, 15), np.uint8)) == 0)
     side = a[..., :3][band].mean(axis=0) * 0.82
     if "bleu" in it["tags"] and "motif" in it["tags"]:
         side = np.array([168, 205, 224])  # les rayures blanches donnent un gris : on force un bleu
     # fond comblé par les couleurs voisines (pas de liseré sombre sur la 3D)
     holes = (a[..., 3] < 200).astype(np.uint8) * 255
     rgb = cv2.inpaint(np.ascontiguousarray(a[..., :3]), holes, 5, cv2.INPAINT_TELEA)
-    Image.fromarray(rgb).save(OUT / f"{key(it)}-dossier.webp", quality=86, method=6)
+    Image.fromarray(rgb).save(OUT / f"{key(it)}-dossier.webp", quality=92, method=6)
     return {"aspect": round(h / w, 4), "pts": pts, "side": "#%02x%02x%02x" % tuple(int(v) for v in side)}
 
 
 def preview(path, dest):
-    cw, ch, pad, r = 300, 400, 14, 22
+    cw, ch, pad, r = 600, 800, 28, 44
     im = Image.open(ROOT / path).convert("RGBA")
     bg = Image.new("RGBA", im.size, (252, 253, 246, 255))
     bg.alpha_composite(im)
@@ -73,16 +73,16 @@ def preview(path, dest):
     iw, ih = cw - 2 * pad, ch - 2 * pad
     if path.endswith(".png") and im.width > im.height * 1.2:  # logo large : contenu entier
         inner = Image.new("RGB", (iw, ih), (252, 253, 246))
-        t = ImageOps.contain(im, (iw - 20, ih - 20))
+        t = ImageOps.contain(im, (iw - 40, ih - 40))
         inner.paste(t, ((iw - t.width) // 2, (ih - t.height) // 2))
     else:  # photo / affiche : recadrée
         inner = ImageOps.fit(im, (iw, ih), Image.LANCZOS, centering=(0.5, 0.35))
     card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    ImageDraw.Draw(card).rounded_rectangle((0, 0, cw - 1, ch - 1), r, fill=(252, 253, 246, 255), outline=(70, 46, 35, 60), width=2)
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, cw - 1, ch - 1), r, fill=(252, 253, 246, 255), outline=(70, 46, 35, 60), width=4)
     m = Image.new("L", (iw, ih), 0)
-    ImageDraw.Draw(m).rounded_rectangle((0, 0, iw - 1, ih - 1), 12, fill=255)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, iw - 1, ih - 1), 24, fill=255)
     card.paste(inner, (pad, pad), m)
-    card.save(dest, quality=84, method=6)
+    card.save(dest, quality=88, method=6)
 
 
 out = []

@@ -30,7 +30,6 @@ const items = await Promise.all(
   carousel.items.map(async (it) => ({
     label: s(`home.services.${it.service}`).replace(/\s*\n\s*/g, " "),
     desc: s(`home.services.desc.${it.service}`),
-    cat: s(`home.services.cat.${it.service}`),
     href: it.slug ? `/services/${it.slug}` : null,
     folderImg: asset(`${it.key}-dossier`),
     folder: await url(`${it.key}-dossier`, 1024),
@@ -93,9 +92,6 @@ const data = JSON.stringify({
       </p>
       <p class="desc" data-desc>
         {first.desc}
-      </p>
-      <p class="cat" data-cat>
-        {first.cat}
       </p>
     </div>
     <div class="flex items-center gap-3.5 flex-wrap justify-center">
@@ -198,13 +194,6 @@ const data = JSON.stringify({
     max-width: 40ch;
     font-size: 0.9375rem;
     min-height: 3em; /* 2 lignes sur téléphone : évite les sauts de mise en page */
-  }
-  .cat {
-    margin-top: 0.125rem;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-brown-light);
   }
   .nav {
     width: 2.5rem;

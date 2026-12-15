@@ -27,7 +27,6 @@ import {
 export type CarouselItem = {
   label: string;
   desc: string;
-  cat: string;
   href: string | null;
   folder: string; // URL de la façade
   previews: string[]; // URLs des fiches d'aperçu
@@ -61,7 +60,6 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
   const stage = root.querySelector<HTMLElement>("[data-stage]")!;
   const label = root.querySelector<HTMLElement>("[data-label]")!;
   const desc = root.querySelector<HTMLElement>("[data-desc]")!;
-  const cat = root.querySelector<HTMLElement>("[data-cat]")!;
   const go = root.querySelector<HTMLAnchorElement>("[data-go]")!;
   const dots = root.querySelector<HTMLElement>("[data-dots]")!;
   const items = data.items;
@@ -99,7 +97,6 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
     const it = items[active()]!;
     label.textContent = it.label;
     desc.textContent = it.desc;
-    cat.textContent = it.cat;
     if (it.href) {
       go.href = it.href;
       go.removeAttribute("aria-disabled");

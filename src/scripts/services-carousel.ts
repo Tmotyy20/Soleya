@@ -370,8 +370,7 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
       it.mesh.rotation.x = f * (-tilt.x * 0.22);
       it.mesh.rotation.y = f * (tilt.y * 0.3);
       const mats = it.mesh.material as [MeshBasicMaterial, MeshLambertMaterial];
-      mats[0].color.setScalar(0.58 + 0.42 * f); // côtés assombris
-      mats[1].color.copy(it.sideColor).multiplyScalar(0.6 + 0.4 * f);
+      mats[1].color.copy(it.sideColor);
       for (const m of mats) {
         if (m.transparent !== fade < 1) {
           m.transparent = fade < 1;

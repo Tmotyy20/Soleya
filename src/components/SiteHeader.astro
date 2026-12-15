@@ -11,14 +11,14 @@ const links = [
 ---
 
 <header class="sticky top-0 z-40 bg-brown">
-  <div class="mx-auto max-w-[85rem] px-5 h-20 md:h-24 flex items-center justify-between gap-6">
+  <div class="mx-auto max-w-[85rem] px-5 h-(--header-h) flex items-center justify-between gap-6">
     <a href="/" class="flex items-center gap-4" aria-label="Soleya, accueil">
       <Image
         src={logo}
         alt=""
         width={56}
         height={57}
-        class="size-12 md:size-14"
+        class="size-10 md:size-11"
         loading="eager"
       />
       <Image
@@ -26,13 +26,13 @@ const links = [
         alt=""
         width={120}
         height={17}
-        class="h-3.5 md:h-[1.1rem] w-auto"
+        class="h-3 md:h-3.5 w-auto"
         loading="eager"
       />
     </a>
 
     <nav aria-label="Navigation principale" class="hidden md:block">
-      <ul class="flex items-center gap-7 text-lg uppercase text-cream">
+      <ul class="flex items-center gap-6 text-[0.95rem] tracking-wide uppercase text-cream">
         {links.map((l) => (
           <li>
             <a href={l.href} class="hover:text-butter transition-colors">
@@ -43,7 +43,7 @@ const links = [
         <li class="ml-2">
           <a
             href="/#contact"
-            class="btn bg-butter text-brown font-title font-bold text-lg border border-brown hover:bg-nebula"
+            class="btn min-h-0 py-2 px-5 bg-butter text-brown font-title font-bold text-sm border border-brown hover:bg-nebula"
           >
             Contact
           </a>

@@ -237,18 +237,22 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
   function resize() {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
-    const below =
-      root.getBoundingClientRect().bottom -
-      stage.getBoundingClientRect().bottom;
-    const fullH = Math.round(h + Math.max(0, below));
+    const rs = root.getBoundingClientRect();
+    const st = stage.getBoundingClientRect();
+    const above = Math.max(0, Math.round(st.top - rs.top));
+    const below = Math.max(0, Math.round(rs.bottom - st.bottom));
+    // le canvas couvre toute la section, au-dessus et en dessous de la scène
+    const fullH = h + above + below;
     renderer.setSize(w, fullH, false);
     canvas.style.height = `${fullH}px`;
+    canvas.style.top = `${-above}px`;
     camera.aspect = w / h;
-    camera.setViewOffset(w, h, 0, 0, w, fullH);
-    // dossier central : ~22 % de la largeur sur ordinateur, ~50 % sur téléphone
-    const frac = w < 600 ? 0.5 : 0.22;
+    camera.setViewOffset(w, h, 0, -above, w, fullH);
+    // dossier central : ~30 % de la largeur sur ordinateur, ~52 % sur téléphone (les voisins dépassent sur les bords),
+    // réduit seulement si la scène est trop basse (les aperçus peuvent déborder vers le titre)
+    const frac = w < 600 ? 0.52 : 0.3;
     const t = Math.tan(MathUtils.degToRad(camera.fov / 2));
-    const dist = Math.max((W * 1.1) / (frac * 2 * t * camera.aspect), 1.55 / t);
+    const dist = Math.max((W * 1.1) / (frac * 2 * t * camera.aspect), 1.2 / t);
     camera.position.set(0, 0.1, dist);
     camera.lookAt(0, 0.18, 0);
     camera.updateProjectionMatrix();

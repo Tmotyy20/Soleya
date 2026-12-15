@@ -17,18 +17,15 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   if (get("website")) return redirect(back("ok"), 303);
 
   const message = {
-    last_name: get("last_name"),
-    first_name: get("first_name"),
+    name: get("name"),
     email: get("email"),
     phone: get("phone") || null,
     message: get("message"),
   };
 
   const valid =
-    message.last_name.length > 0 &&
-    message.last_name.length <= 120 &&
-    message.first_name.length > 0 &&
-    message.first_name.length <= 120 &&
+    message.name.length > 0 &&
+    message.name.length <= 160 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email) &&
     message.email.length <= 254 &&
     (message.phone ?? "").length <= 30 &&

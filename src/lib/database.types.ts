@@ -86,8 +86,7 @@ export type SiteSettings = {
 
 export type ContactMessage = {
   id: number;
-  last_name: string;
-  first_name: string;
+  name: string; // nom ou entreprise
   email: string;
   phone: string | null;
   message: string;

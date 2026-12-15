@@ -170,11 +170,16 @@ const data = JSON.stringify({
     cursor: grabbing;
   }
   .stage :global(canvas) {
+    /* hauteur fixée par le script : déborde sous la scène jusqu'au bas de la section */
+    position: absolute;
+    top: 0;
+    left: 0;
     display: block;
     width: 100%;
-    height: 100%;
+    pointer-events: none;
   }
   [data-mode="3d"] .ctl {
+    position: relative; /* au-dessus du canvas qui passe dessous */
     display: grid;
     justify-items: center;
     gap: 1.1rem;

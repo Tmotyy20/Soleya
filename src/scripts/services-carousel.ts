@@ -230,11 +230,21 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
     return entry;
   });
 
+  // Le canvas déborde sous la scène jusqu'au bas de la section : les dossiers latéraux
+  // ne sont plus coupés par une ligne horizontale, seulement par les bords de la page.
+  // setViewOffset garde le cadrage de la scène et prolonge simplement la vue vers le bas.
+  const canvas = renderer.domElement;
   function resize() {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
-    renderer.setSize(w, h, false);
+    const below =
+      root.getBoundingClientRect().bottom -
+      stage.getBoundingClientRect().bottom;
+    const fullH = Math.round(h + Math.max(0, below));
+    renderer.setSize(w, fullH, false);
+    canvas.style.height = `${fullH}px`;
     camera.aspect = w / h;
+    camera.setViewOffset(w, h, 0, 0, w, fullH);
     // dossier central : ~22 % de la largeur sur ordinateur, ~50 % sur téléphone
     const frac = w < 600 ? 0.5 : 0.22;
     const t = Math.tan(MathUtils.degToRad(camera.fov / 2));
@@ -243,7 +253,9 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
     camera.lookAt(0, 0.18, 0);
     camera.updateProjectionMatrix();
   }
-  new ResizeObserver(resize).observe(stage);
+  const ro = new ResizeObserver(resize);
+  ro.observe(stage);
+  ro.observe(root);
   resize();
 
   // ---------- interactions ----------
@@ -281,7 +293,7 @@ export function mountCarousel(root: HTMLElement, data: CarouselData): boolean {
       setLabel();
       return;
     }
-    const r = stage.getBoundingClientRect();
+    const r = canvas.getBoundingClientRect();
     ptr.set(
       ((e.clientX - r.left) / r.width) * 2 - 1,
       -((e.clientY - r.top) / r.height) * 2 + 1,

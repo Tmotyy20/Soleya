@@ -20,6 +20,14 @@
 }
 
 @layer base {
+  :root {
+    --header-h: 4rem; /* hauteur de la barre de navigation (SiteHeader) */
+  }
+  @media (min-width: 48rem) {
+    :root {
+      --header-h: 4.5rem;
+    }
+  }
   html {
     @apply bg-cream text-brown font-sans antialiased;
     scroll-behavior: smooth;
@@ -28,7 +36,7 @@
     @apply outline-2 outline-offset-4 outline-brown;
   }
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: var(--header-h);
   }
   @media (prefers-reduced-motion: reduce) {
     html {

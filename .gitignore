@@ -7,3 +7,7 @@ dist/
 !.env.example
 .dev.vars
 .DS_Store
+
+# Police Jumper : version « personal use only », jamais dans le repo public.
+# Mettre le fichier en local pour prévisualiser ; remplacer par la version sous licence web achetée.
+public/fonts/jumper-*.woff2

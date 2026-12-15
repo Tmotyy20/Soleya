@@ -59,7 +59,8 @@ Pourquoi : performance et SEO maximum, et le site public **ne dépend pas de Sup
 Contraste : la maquette met du texte blanc sur `nebula` (titre « Ce que je propose », coordonnées). Ce contraste est insuffisant (AA non atteint) : à valider avec la cliente.
 
 ### Typographie (confirmée)
-- **Titres** : Montserrat **Bold**, en **majuscules** (utilitaire `title`)
+- **Titres** : **Jumper Black** (Måns Grebäck), en **majuscules** (utilitaire `title`), repli Montserrat Bold
+  - Fichier `public/fonts/jumper-black.woff2` **ignoré par git** : la version fournie est « personal use only » et le repo est public. Le site en ligne affiche Montserrat tant que la licence web n'est pas achetée (mansgreback.com/fonts/jumper) et le fichier sous licence ajouté au déploiement
 - **Textes** : Poppins Regular
 - Logotype "SOLEYA" du header : image (`src/assets/brand/logotype-soleya.png`)
 - Polices auto-hébergées (`@fontsource`) : pas d'appel à Google Fonts (RGPD)

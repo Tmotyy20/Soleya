@@ -62,6 +62,7 @@ const s = (key: string) => t[key] ?? "";
   <ValuesSection
     title={s("home.values.title")}
     items={[1, 2, 3, 4].map((n) => s(`home.values.${n}`))}
+    backs={[1, 2, 3, 4].map((n) => s(`home.values.back.${n}`))}
   />
   <ContactSection
     title={s("home.contact.title")}

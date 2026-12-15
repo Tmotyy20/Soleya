@@ -50,69 +50,73 @@ Alors, on fait rayonner votre projet ? ☀️', true, 270),
   ('home', 'home.values.2', 'Valeurs · 2', 'Authenticité', false, 350),
   ('home', 'home.values.3', 'Valeurs · 3', 'Rigueur', false, 360),
   ('home', 'home.values.4', 'Valeurs · 4', 'Passion', false, 370),
+  ('home', 'home.values.back.1', 'Valeurs · Dos de la carte 1', 'TODO : texte au dos de la carte (explication ou slogan)', true, 380),
+  ('home', 'home.values.back.2', 'Valeurs · Dos de la carte 2', 'TODO : texte au dos de la carte (explication ou slogan)', true, 390),
+  ('home', 'home.values.back.3', 'Valeurs · Dos de la carte 3', 'TODO : texte au dos de la carte (explication ou slogan)', true, 400),
+  ('home', 'home.values.back.4', 'Valeurs · Dos de la carte 4', 'TODO : texte au dos de la carte (explication ou slogan)', true, 410),
   ('home', 'home.contact.title', 'Contact · Titre', 'Un projet en tête ?
-Révélons ensemble votre potentiel', true, 380),
-  ('home', 'home.contact.subtitle', 'Contact · Sous-titre', 'Envoyez-moi un message et voyons ensemble comment je peux vous aider', false, 390),
-  ('community-management', 'cm.hero.title', 'Community management · Titre', 'Community management', false, 400),
-  ('community-management', 'cm.intro.title', 'Community management · Titre « Qu''est-ce que c''est ? »', 'Qu’est-ce que c’est ?', false, 410),
-  ('community-management', 'cm.intro.lead', 'Community management · Accroche', 'Le Community Management : le moteur de votre croissance en ligne', false, 420),
+Révélons ensemble votre potentiel', true, 420),
+  ('home', 'home.contact.subtitle', 'Contact · Sous-titre', 'Envoyez-moi un message et voyons ensemble comment je peux vous aider', false, 430),
+  ('community-management', 'cm.hero.title', 'Community management · Titre', 'Community management', false, 440),
+  ('community-management', 'cm.intro.title', 'Community management · Titre « Qu''est-ce que c''est ? »', 'Qu’est-ce que c’est ?', false, 450),
+  ('community-management', 'cm.intro.lead', 'Community management · Accroche', 'Le Community Management : le moteur de votre croissance en ligne', false, 460),
   ('community-management', 'cm.intro.text', 'Community management · Texte', 'Le community management ne se résume pas à publier des photos : c''est l''art de développer, d''animer et d''engager une communauté qualifiée autour de votre image de marque.
 
-Aujourd''hui, une présence passive ne suffit plus. Intégrer une véritable stratégie digitale sur les réseaux sociaux (Instagram, LinkedIn, Facebook, TikTok) est devenu indispensable pour votre entreprise afin de :', true, 430),
+Aujourd''hui, une présence passive ne suffit plus. Intégrer une véritable stratégie digitale sur les réseaux sociaux (Instagram, LinkedIn, Facebook, TikTok) est devenu indispensable pour votre entreprise afin de :', true, 470),
   ('community-management', 'cm.intro.bullets', 'Community management · Liste (une ligne par point)', 'Booster votre visibilité en ligne : attirez l''attention de vos prospects là où ils passent le plus de temps.
 Stimuler l''engagement client : créez un lien de confiance, répondez aux besoins de votre audience et humanisez votre entreprise.
-Générer de la conversion et de la fidélisation : transformez vos simples abonnés en ambassadeurs et en clients fidèles.', true, 440),
-  ('community-management', 'cm.intro.cta', 'Community management · Bouton', 'Discutons de votre projet', false, 450),
-  ('community-management', 'cm.packs.title', 'Community management · Titre packs', 'Les différents packs', false, 460),
-  ('community-management', 'cm.packs.cta', 'Community management · Bouton des packs', 'En savoir plus', false, 470),
-  ('community-management', 'cm.clients.title', 'Community management · Titre clients', 'J’ai déjà géré les comptes de :', false, 480),
+Générer de la conversion et de la fidélisation : transformez vos simples abonnés en ambassadeurs et en clients fidèles.', true, 480),
+  ('community-management', 'cm.intro.cta', 'Community management · Bouton', 'Discutons de votre projet', false, 490),
+  ('community-management', 'cm.packs.title', 'Community management · Titre packs', 'Les différents packs', false, 500),
+  ('community-management', 'cm.packs.cta', 'Community management · Bouton des packs', 'En savoir plus', false, 510),
+  ('community-management', 'cm.clients.title', 'Community management · Titre clients', 'J’ai déjà géré les comptes de :', false, 520),
   ('community-management', 'cm.clients.note', 'Community management · Note à côté des logos', 'Il me reste de la
-place pour vous', true, 490),
-  ('creation-textile', 'tx.hero.title', 'Création textile · Titre', 'Création textile', false, 500),
-  ('creation-textile', 'tx.intro.title', 'Création textile · Titre « Qu''est-ce que c''est ? »', 'Qu’est-ce que c’est ?', false, 510),
+place pour vous', true, 530),
+  ('creation-textile', 'tx.hero.title', 'Création textile · Titre', 'Création textile', false, 540),
+  ('creation-textile', 'tx.intro.title', 'Création textile · Titre « Qu''est-ce que c''est ? »', 'Qu’est-ce que c’est ?', false, 550),
   ('creation-textile', 'tx.intro.text', 'Création textile · Texte', 'Vous souhaitez marquer les esprits lors de votre prochain salon, lancer une collection capsule ou simplement fédérer votre équipe ? La création textile est un atout redoutable et tangible pour diffuser votre image de marque.
 
-Je vous accompagne dans la création de vos vêtements professionnels personnalisés (t-shirts, sweats, tote bags) pour tous vos événements d''entreprise ou vos besoins en goodies :', true, 520),
+Je vous accompagne dans la création de vos vêtements professionnels personnalisés (t-shirts, sweats, tote bags) pour tous vos événements d''entreprise ou vos besoins en goodies :', true, 560),
   ('creation-textile', 'tx.intro.bullets', 'Création textile · Liste (une ligne par point)', 'Design de t-shirt sur-mesure : je conçois des visuels uniques, modernes et parfaitement alignés avec votre identité visuelle.
-Accompagnement à la production : fini le casse-tête logistique. Une fois le design validé, je vous confie mes meilleurs contacts de fournisseurs textiles et d''imprimeurs de confiance pour lancer la fabrication en toute sérénité.', true, 530),
-  ('creation-textile', 'tx.intro.cta', 'Création textile · Bouton', 'Discutons de votre projet', false, 540),
+Accompagnement à la production : fini le casse-tête logistique. Une fois le design validé, je vous confie mes meilleurs contacts de fournisseurs textiles et d''imprimeurs de confiance pour lancer la fabrication en toute sérénité.', true, 570),
+  ('creation-textile', 'tx.intro.cta', 'Création textile · Bouton', 'Discutons de votre projet', false, 580),
   ('creation-textile', 'tx.visual.text', 'Création textile · Texte sur le t-shirt', 'Votre
-logo', true, 550),
-  ('logo-charte-graphique', 'lg.hero.title', 'Logo & charte · Titre', 'Logo & charte graphique', false, 560),
-  ('logo-charte-graphique', 'lg.intro.title', 'Logo & charte · Titre « À quoi ça sert ? »', 'À quoi ça sert ?', false, 570),
+logo', true, 590),
+  ('logo-charte-graphique', 'lg.hero.title', 'Logo & charte · Titre', 'Logo & charte graphique', false, 600),
+  ('logo-charte-graphique', 'lg.intro.title', 'Logo & charte · Titre « À quoi ça sert ? »', 'À quoi ça sert ?', false, 610),
   ('logo-charte-graphique', 'lg.intro.text', 'Logo & charte · Texte', 'Logo & charte graphique : marquer les esprits et inspirer confiance
-Ton identité visuelle est le premier levier de crédibilité de ton projet. Une charte graphique bien pensée pose des fondations solides :', true, 580),
+Ton identité visuelle est le premier levier de crédibilité de ton projet. Une charte graphique bien pensée pose des fondations solides :', true, 620),
   ('logo-charte-graphique', 'lg.intro.bullets', 'Logo & charte · Liste (une ligne par point)', 'Image pro : tu inspires immédiatement confiance à tes prospects.
 Impact visuel : tu te démarques nettement de tes concurrents.
-Cohérence : un univers harmonieux sur tous tes supports (web, print, réseaux).', true, 590),
-  ('logo-charte-graphique', 'lg.intro.outro', 'Logo & charte · Conclusion', 'Je conçois pour vous un univers sur-mesure et stratégique, pensé pour captiver vos clients et valoriser votre offre.', true, 600),
-  ('logo-charte-graphique', 'lg.intro.cta', 'Logo & charte · Bouton', 'Discutons de votre projet', false, 610),
-  ('logo-charte-graphique', 'lg.gallery.title', 'Logo & charte · Titre galerie', 'Quelques projets', false, 620),
-  ('logo-charte-graphique', 'lg.gallery.subtitle', 'Logo & charte · Sous-titre galerie', 'Certains sont fictifs et viennent de projets d''école*', false, 630),
+Cohérence : un univers harmonieux sur tous tes supports (web, print, réseaux).', true, 630),
+  ('logo-charte-graphique', 'lg.intro.outro', 'Logo & charte · Conclusion', 'Je conçois pour vous un univers sur-mesure et stratégique, pensé pour captiver vos clients et valoriser votre offre.', true, 640),
+  ('logo-charte-graphique', 'lg.intro.cta', 'Logo & charte · Bouton', 'Discutons de votre projet', false, 650),
+  ('logo-charte-graphique', 'lg.gallery.title', 'Logo & charte · Titre galerie', 'Quelques projets', false, 660),
+  ('logo-charte-graphique', 'lg.gallery.subtitle', 'Logo & charte · Sous-titre galerie', 'Certains sont fictifs et viennent de projets d''école*', false, 670),
   ('creation-contenu-ugc', 'ugc.hero.title', 'UGC · Titre', 'Création de contenu
-UGC', true, 640),
-  ('creation-contenu-ugc', 'ugc.intro.title', 'UGC · Titre « Qu''est-ce que c''est ? »', 'Qu’est-ce que c’est ?', false, 650),
+UGC', true, 680),
+  ('creation-contenu-ugc', 'ugc.intro.title', 'UGC · Titre « Qu''est-ce que c''est ? »', 'Qu’est-ce que c’est ?', false, 690),
   ('creation-contenu-ugc', 'ugc.intro.text', 'UGC · Texte', 'Le contenu UGC (User-Generated Content) désigne des visuels et vidéos créés dans un style spontané, naturel et immersif, à l''image des publications de vrais utilisateurs. Loin des publicités traditionnelles très léchées et parfois perçues comme impersonnelles, l''UGC mise sur la preuve sociale et la sincérité.
 
-Voici pourquoi ce format est devenu un levier majeur dans une stratégie digitale :', true, 660),
+Voici pourquoi ce format est devenu un levier majeur dans une stratégie digitale :', true, 700),
   ('creation-contenu-ugc', 'ugc.intro.bullets', 'UGC · Liste (une ligne par point)', 'Inspirer une confiance immédiate : vos prospects s''identifient bien plus facilement à une démonstration concrète et humaine qu''à un discours commercial classique.
 Capter l''attention sur les réseaux : taillés pour les formats verticaux (Instagram Reels, TikTok, Shorts), ces contenus courts et dynamiques stoppent le scroll dès les premières secondes.
-Booster les conversions : intégré dans vos campagnes publicitaires (Meta Ads, TikTok Ads) ou sur vos fiches produits, l''UGC lève les freins à l''achat et améliore nettement votre rendement.', true, 670),
-  ('creation-contenu-ugc', 'ugc.intro.cta', 'UGC · Bouton', 'Discutons de votre projet', false, 680),
-  ('creation-contenu-ugc', 'ugc.clients.title', 'UGC · Titre marques', 'J’ai déjà créé du contenu pour :', false, 690),
+Booster les conversions : intégré dans vos campagnes publicitaires (Meta Ads, TikTok Ads) ou sur vos fiches produits, l''UGC lève les freins à l''achat et améliore nettement votre rendement.', true, 710),
+  ('creation-contenu-ugc', 'ugc.intro.cta', 'UGC · Bouton', 'Discutons de votre projet', false, 720),
+  ('creation-contenu-ugc', 'ugc.clients.title', 'UGC · Titre marques', 'J’ai déjà créé du contenu pour :', false, 730),
   ('creation-contenu-ugc', 'ugc.clients.note', 'UGC · Note à côté des logos', 'Il me reste de la
-place pour vous', true, 700),
-  ('flyers-affiches', 'fl.hero.title', 'Flyers · Titre', 'Flyers & affiches', false, 710),
-  ('flyers-affiches', 'fl.intro.title', 'Flyers · Titre « Quel est l''intérêt ? »', 'Quel est l’intérêt ?', false, 720),
+place pour vous', true, 740),
+  ('flyers-affiches', 'fl.hero.title', 'Flyers · Titre', 'Flyers & affiches', false, 750),
+  ('flyers-affiches', 'fl.intro.title', 'Flyers · Titre « Quel est l''intérêt ? »', 'Quel est l’intérêt ?', false, 760),
   ('flyers-affiches', 'fl.intro.text', 'Flyers · Texte', 'À l''ère du tout-numérique, on sous-estime souvent la puissance d''un flyer bien pensé ou d''une affiche percutante. Pourtant, pour promouvoir un événement, le support physique offre une présence concrète que le web ne peut pas remplacer à lui seul.
 
-Voici ce qu''une création print apporte à votre stratégie :', true, 730),
+Voici ce qu''une création print apporte à votre stratégie :', true, 770),
   ('flyers-affiches', 'fl.intro.bullets', 'Flyers · Liste (une ligne par point)', 'Ancrage local et visibilité directe : vous touchez votre cible là où elle vit et se déplace. Une affiche bien conçue attire l''œil instantanément dans l''espace public ou chez les commerçants partenaires.
 Impact mémoriel et toucher : un support physique crée un lien émotionnel plus fort qu''une simple publication éphémère. Un bel imprimé ne se scrolle pas : il se garde, se transmet et reste sous les yeux.
-Passerelle vers le digital : en y intégrant un QR code ou un lien court, votre flyer devient le pont parfait entre le monde réel et vos réseaux sociaux, votre billetterie ou votre site web.', true, 740),
-  ('flyers-affiches', 'fl.intro.outro', 'Flyers · Conclusion', 'Associer le print au digital, c''est doubler vos chances de capter l''attention et de marquer durablement les esprits.', true, 750),
-  ('flyers-affiches', 'fl.intro.cta', 'Flyers · Bouton', 'Discutons de votre projet', false, 760),
-  ('flyers-affiches', 'fl.gallery.title', 'Flyers · Titre galerie', 'Quelques réalisations', false, 770)
+Passerelle vers le digital : en y intégrant un QR code ou un lien court, votre flyer devient le pont parfait entre le monde réel et vos réseaux sociaux, votre billetterie ou votre site web.', true, 780),
+  ('flyers-affiches', 'fl.intro.outro', 'Flyers · Conclusion', 'Associer le print au digital, c''est doubler vos chances de capter l''attention et de marquer durablement les esprits.', true, 790),
+  ('flyers-affiches', 'fl.intro.cta', 'Flyers · Bouton', 'Discutons de votre projet', false, 800),
+  ('flyers-affiches', 'fl.gallery.title', 'Flyers · Titre galerie', 'Quelques réalisations', false, 810)
 on conflict (key) do nothing;
 
 update public.site_settings set

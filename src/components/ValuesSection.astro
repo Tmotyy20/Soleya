@@ -1,12 +1,16 @@
 ---
+// Cartes « Mes valeurs » : au survol (ou au toucher / à la touche Entrée), la carte se retourne
+// et affiche un texte explicatif au dos.
 import { Image } from "astro:assets";
 import logo from "@/assets/brand/logo-marron.png";
 
 interface Props {
   title: string;
   items: string[];
+  /** Textes du dos des cartes, dans le même ordre que `items` */
+  backs?: string[];
 }
-const { title, items } = Astro.props;
+const { title, items, backs = [] } = Astro.props;
 ---
 
 <section class="stripes" aria-labelledby="values-title">
@@ -15,18 +19,116 @@ const { title, items } = Astro.props;
       {title}
     </h2>
     <ul class="mt-12 grid gap-4 grid-cols-2 lg:grid-cols-4">
-      {items.map((v) => (
-        <li class="rounded-[var(--radius-card)] border-2 border-brown bg-cream min-h-[13.3rem] flex flex-col items-center justify-center gap-6 px-4 py-6">
-          <Image
-            src={logo}
-            alt=""
-            width={100}
-            height={103}
-            class="size-20 md:size-24"
-          />
-          <p class="title text-base md:text-xl text-center">{v}</p>
+      {items.map((v, i) => (
+        <li class="value">
+          <button type="button" class="card" aria-pressed="false" data-flip>
+            <span class="face front">
+              <Image
+                src={logo}
+                alt=""
+                width={100}
+                height={103}
+                class="size-20 md:size-24"
+              />
+              <span class="title text-base md:text-xl text-center">{v}</span>
+            </span>
+            <span class="face back">
+              <span class="title text-sm md:text-base text-butter">{v}</span>
+              <span class="text-sm md:text-base leading-snug whitespace-pre-line">
+                {backs[i] ?? ""}
+              </span>
+            </span>
+          </button>
         </li>
       ))}
     </ul>
   </div>
 </section>
+
+<style>
+  .value {
+    perspective: 1000px;
+  }
+  .card {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 13.3rem;
+    border-radius: var(--radius-card);
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  /* les deux faces occupent la même case de grille : la carte prend la hauteur de la plus haute */
+  .face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: inherit;
+    border: 2px solid var(--color-brown);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .front {
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+    background: var(--color-cream);
+  }
+  .back {
+    gap: 0.75rem;
+    padding: 1.25rem 1rem;
+    background: var(--color-brown);
+    color: var(--color-cream);
+    transform: rotateY(180deg);
+  }
+  .card[aria-pressed="true"] {
+    transform: rotateY(180deg);
+  }
+  @media (hover: hover) {
+    .card:hover {
+      transform: rotateY(180deg);
+    }
+  }
+  /* mouvement réduit : fondu entre les faces au lieu de la rotation */
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card:hover,
+    .card[aria-pressed="true"] {
+      transform: none;
+      transition: none;
+    }
+    .back {
+      transform: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .card[aria-pressed="true"] .back {
+      opacity: 1;
+    }
+    @media (hover: hover) {
+      .card:hover .back {
+        opacity: 1;
+      }
+    }
+  }
+</style>
+
+<script>
+  // Toucher / clavier : retourne la carte. À la souris, le survol suffit (géré en CSS).
+  document.querySelectorAll<HTMLButtonElement>("[data-flip]").forEach((b) => {
+    let pointer = "";
+    b.addEventListener("pointerdown", (e) => (pointer = e.pointerType));
+    b.addEventListener("click", () => {
+      const mouse = pointer === "mouse";
+      pointer = "";
+      if (mouse) return;
+      b.setAttribute(
+        "aria-pressed",
+        String(b.getAttribute("aria-pressed") !== "true"),
+      );
+    });
+  });
+</script>
